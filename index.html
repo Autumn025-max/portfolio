@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autumn Max — Electronics Design & Simulation Engineer</title>
+<meta name="description" content="Senior EDA Engineer specialising in PCB design, power electronics, and circuit simulation. Available for senior and principal roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0f;--ink2:#111118;--ink3:#17171f;--surface:#1d1d28;
+  --gold:#c9aa71;--gold2:#dfc28f;--gold-a:rgba(201,170,113,.13);
+  --white:#f0ede6;--mist:#a4a09a;--smoke:#565460;--dim:#35333f;
+  --line:#252330;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Courier New',monospace;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:var(--sans);font-weight:300;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--ink)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px}
+
+/* CURSOR */
+.cur-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .05s}
+.cur-ring{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:width .3s,height .3s,opacity .3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:66px;transition:background .4s,border-color .4s}
+nav.scrolled{background:rgba(11,11,15,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-mono{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.06em}
+.nav-mono span{color:var(--smoke)}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links a{font-size:11px;color:var(--smoke);text-decoration:none;letter-spacing:.13em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--gold);transition:right .28s var(--ease)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{right:0}
+.nav-gh{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--smoke);text-decoration:none;border:1px solid var(--line);padding:7px 16px;transition:border-color .2s,color .2s}
+.nav-gh:hover{border-color:var(--gold);color:var(--gold)}
+.nav-gh svg{width:14px;height:14px;fill:currentColor}
+.avail-pill{display:flex;align-items:center;gap:7px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#4ade80;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px}
+.avail-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:130px 72px 80px;position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.eyebrow-line{width:36px;height:1px;background:var(--gold)}
+.eyebrow-text{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(48px,6.2vw,86px);font-weight:300;line-height:1.02;color:var(--white);margin-bottom:26px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:15px;font-weight:300;color:var(--mist);max-width:430px;line-height:1.9;margin-bottom:44px}
+.hero-kpis{display:flex;margin-bottom:44px;border-left:1px solid var(--line)}
+.kpi{padding:14px 26px;border-right:1px solid var(--line)}
+.kpi-n{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--gold);display:block;line-height:1}
+.kpi-l{font-family:var(--mono);font-size:8.5px;color:var(--smoke);letter-spacing:.16em;text-transform:uppercase;display:block;margin-top:5px}
+.hero-btns{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-primary{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:14px 32px;background:var(--gold);color:var(--ink);text-decoration:none;border:1px solid var(--gold);transition:background .2s}
+.btn-primary:hover{background:var(--gold2)}
+.btn-secondary{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:13px 32px;background:transparent;color:var(--mist);text-decoration:none;border:1px solid var(--line);transition:border-color .2s,color .2s}
+.btn-secondary:hover{border-color:var(--mist);color:var(--white)}
+.btn-gh{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--smoke);text-decoration:none;border:1px solid var(--line);padding:13px 24px;transition:border-color .2s,color .2s}
+.btn-gh:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gh svg{width:15px;height:15px;fill:currentColor}
+.hero-r{position:relative;background:var(--ink2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-r::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(201,170,113,.07) 0%,transparent 65%)}
+#hcv{position:absolute;inset:0;width:100%;height:100%}
+.hero-emblem{position:relative;z-index:2}
+.emblem-ring{width:180px;height:180px;border:1px solid rgba(201,170,113,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.emblem-ring::before{content:'';position:absolute;inset:11px;border:1px solid var(--line);border-radius:50%}
+.emblem-text{font-family:var(--serif);font-size:12.5px;color:var(--gold);text-align:center;font-style:italic;line-height:1.65;position:relative}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;z-index:10}
+.scroll-hint span{font-family:var(--mono);font-size:9px;color:var(--smoke);letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll-line{width:1px;height:46px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* SECTION SHELL */
+.sw{max-width:1160px;margin:0 auto;padding:96px 56px}
+.sh{display:flex;align-items:baseline;gap:20px;margin-bottom:60px}
+.s-num{font-family:var(--mono);font-size:9.5px;color:var(--smoke);letter-spacing:.2em}
+.s-title{font-family:var(--serif);font-size:clamp(28px,3.8vw,46px);font-weight:300;color:var(--white);letter-spacing:-.01em}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-rule{flex:1;height:1px;background:var(--line);margin-bottom:5px}
+
+/* VALUE PROPOSITION STRIP */
+#value{background:var(--ink3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.val-item{background:var(--ink2);padding:40px 36px;transition:background .25s}
+.val-item:hover{background:var(--ink3)}
+.val-icon{font-size:22px;margin-bottom:16px;display:block}
+.val-title{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--white);margin-bottom:8px;letter-spacing:.02em}
+.val-body{font-size:13px;font-weight:300;color:var(--mist);line-height:1.75}
+
+/* ABOUT */
+#about{background:var(--ink2);border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:5fr 4fr;gap:80px;align-items:start}
+.about-copy p{font-size:15px;font-weight:300;color:var(--mist);line-height:1.9;margin-bottom:18px}
+.about-copy p strong{color:var(--white);font-weight:500}
+.about-copy p em{color:var(--gold);font-style:italic}
+.tools-bar{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.tools-label{font-family:var(--mono);font-size:8.5px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px}
+.tool-chip{font-family:var(--mono);font-size:10px;padding:5px 12px;border:1px solid var(--line);color:var(--smoke);transition:border-color .2s,color .2s;cursor:default}
+.tool-chip:hover{border-color:var(--gold);color:var(--gold)}
+.gh-callout{margin-top:28px;padding:18px 22px;border:1px solid var(--line);background:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gh-callout-text{font-family:var(--mono);font-size:11px;color:var(--mist)}
+.gh-callout-text strong{color:var(--gold)}
+.gh-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold);text-decoration:none;border:1px solid rgba(201,170,113,.4);padding:8px 16px;transition:background .2s}
+.gh-btn:hover{background:var(--gold-a)}
+.gh-btn svg{width:13px;height:13px;fill:currentColor}
+.skills-panel{display:flex;flex-direction:column;gap:30px}
+.sk-title{font-size:10px;font-weight:500;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.sk-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.sk-list li{font-size:13.5px;font-weight:300;color:var(--mist);padding-left:17px;position:relative}
+.sk-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:9px;top:5px}
+
+/* PROJECTS */
+#projects{background:var(--ink);border-top:1px solid var(--line)}
+.tab-bar{display:flex;border-bottom:1px solid var(--line);margin-bottom:48px;overflow-x:auto}
+.tab-bar::-webkit-scrollbar{display:none}
+.t-btn{flex-shrink:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;padding:13px 24px;background:transparent;color:var(--smoke);border:none;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px;transition:color .2s,border-color .2s;white-space:nowrap}
+.t-btn:hover{color:var(--mist)}
+.t-btn.on{color:var(--gold);border-bottom-color:var(--gold)}
+.proj-panel{display:none}
+.proj-panel.on{display:block;animation:fu .32s var(--ease) both}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.proj-card{display:grid;grid-template-columns:1fr 350px;gap:1px;background:var(--line);border:1px solid var(--line)}
+.proj-main{background:var(--ink2);padding:50px}
+.proj-side{background:var(--ink3);padding:38px 34px;display:flex;flex-direction:column;gap:34px}
+.proj-idx{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;margin-bottom:9px}
+.proj-title{font-family:var(--serif);font-size:27px;font-weight:400;color:var(--white);line-height:1.2;margin-bottom:13px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:26px}
+.ptag{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--line);color:var(--smoke)}
+.ptag.g{border-color:rgba(201,170,113,.45);color:var(--gold)}
+.proj-obj{font-size:14px;font-weight:300;color:var(--mist);line-height:1.85;padding:17px 20px;border-left:2px solid var(--gold);background:rgba(201,170,113,.04);margin-bottom:34px;font-style:italic;font-family:var(--serif)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:34px}
+.col-title{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.19em;text-transform:uppercase;margin-bottom:13px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.col-list{list-style:none;display:flex;flex-direction:column}
+.col-list li{font-size:13px;font-weight:300;color:var(--mist);padding:8px 0 8px 17px;border-bottom:1px solid var(--line);position:relative;line-height:1.6}
+.col-list li:last-child{border-bottom:none}
+.col-list li::before{content:'';position:absolute;left:0;top:16px;width:6px;height:1px;background:var(--gold)}
+.col-list li strong{color:var(--white);font-weight:500}
+.rtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px}
+.rtable th{background:var(--ink3);color:var(--mist);font-weight:400;padding:10px 14px;text-align:left;letter-spacing:.07em;border:1px solid var(--line)}
+.rtable td{padding:9px 14px;border:1px solid var(--line);color:var(--mist);font-weight:300}
+.rtable tr:hover td{background:rgba(201,170,113,.03)}
+.rtable td.pass{color:var(--gold2)}
+.sb-label{font-family:var(--mono);font-size:8.5px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-bottom:11px}
+.sb-chips{display:flex;flex-wrap:wrap;gap:5px}
+.sb-chip{font-family:var(--mono);font-size:9.5px;padding:4px 9px;border:1px solid var(--line);color:var(--smoke)}
+.sb-chip::before{content:'/';color:var(--gold);margin-right:3px}
+.sb-files{display:flex;flex-direction:column;gap:3px}
+.sb-file{font-family:var(--mono);font-size:10px;color:var(--smoke);padding:6px 0;border-bottom:1px solid var(--line);transition:color .2s;cursor:default}
+.sb-file:last-child{border-bottom:none}
+.sb-file:hover{color:var(--gold)}
+.sb-file::before{content:'📁  ';font-size:9px}
+
+/* ONGOING */
+#ongoing{background:var(--ink2);border-top:1px solid var(--line)}
+.og-card{border:1px solid var(--line);position:relative;overflow:hidden}
+.og-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent);
+  background-size:200% 100%;animation:gl 4s linear infinite}
+@keyframes gl{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.og-header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:36px;padding:46px 50px 38px;border-bottom:1px solid var(--line);background:var(--ink3)}
+.og-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:11px}
+.s-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s ease-in-out infinite}
+.og-title{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--white);margin-bottom:5px}
+.og-sub{font-family:var(--serif);font-size:13.5px;font-weight:300;color:var(--smoke);font-style:italic}
+.prog-area{min-width:210px;display:flex;flex-direction:column;gap:13px}
+.prog-item{display:flex;flex-direction:column;gap:5px}
+.prog-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--smoke);letter-spacing:.1em}
+.prog-head span{color:var(--gold)}
+.prog-track{height:2px;background:var(--line)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1.6s var(--ease)}
+.og-body{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.og-col{background:var(--ink2);padding:38px}
+.og-col-title{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:17px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.og-list{list-style:none;display:flex;flex-direction:column}
+.og-list li{font-size:13.5px;font-weight:300;color:var(--mist);padding:10px 0 10px 21px;border-bottom:1px solid var(--line);position:relative;line-height:1.65}
+.og-list li:last-child{border-bottom:none}
+.og-list li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:11px}
+.og-list li strong{color:var(--white);font-weight:500}
+code{font-family:var(--mono);font-size:10.5px;background:rgba(201,170,113,.07);color:var(--gold);padding:1px 5px;border:1px solid var(--line)}
+
+/* CONTACT / HIRE */
+#contact{background:var(--ink);border-top:1px solid var(--line)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-left h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:20px}
+.contact-left h2 em{font-style:italic;color:var(--gold)}
+.contact-left p{font-size:15px;font-weight:300;color:var(--mist);line-height:1.9;margin-bottom:28px;max-width:440px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.c-link{display:flex;align-items:center;gap:14px;text-decoration:none;padding:16px 20px;border:1px solid var(--line);transition:border-color .2s,background .2s;background:var(--ink2)}
+.c-link:hover{border-color:var(--gold);background:var(--gold-a)}
+.c-link-icon{width:36px;height:36px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-link-icon svg{width:16px;height:16px;fill:var(--gold)}
+.c-link-body{}
+.c-link-label{font-family:var(--mono);font-size:9px;color:var(--smoke);letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:2px}
+.c-link-value{font-size:14px;font-weight:400;color:var(--white)}
+.contact-right{display:flex;flex-direction:column;gap:0;border:1px solid var(--line)}
+.offer-item{padding:28px 32px;border-bottom:1px solid var(--line);transition:background .2s}
+.offer-item:last-child{border-bottom:none}
+.offer-item:hover{background:var(--ink2)}
+.offer-tag{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.offer-title{font-size:15px;font-weight:400;color:var(--white);margin-bottom:4px}
+.offer-body{font-size:13px;font-weight:300;color:var(--mist)}
+
+/* FOOTER */
+footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;position:relative;z-index:1}
+.f-name{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white);display:block;margin-bottom:4px}
+.f-role{font-family:var(--mono);font-size:9px;color:var(--smoke);letter-spacing:.18em;text-transform:uppercase}
+.f-right{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.f-tools{font-family:var(--mono);font-size:9.5px;color:var(--smoke)}
+.f-copy{font-family:var(--mono);font-size:9px;color:var(--dim)}
+.f-gh-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--smoke);text-decoration:none;transition:color .2s}
+.f-gh-link:hover{color:var(--gold)}
+.f-gh-link svg{width:13px;height:13px;fill:currentColor}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}.hero-r{display:none}
+  .hero-l{padding:120px 32px 80px}
+  .proj-card{grid-template-columns:1fr}.proj-side{border-top:1px solid var(--line)}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .og-body{grid-template-columns:1fr}
+  .og-header{grid-template-columns:1fr;gap:28px}
+  .contact-inner{grid-template-columns:1fr}
+  .value-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}.nav-links,.nav-gh{display:none}
+  .sw{padding:68px 20px}
+  .proj-main,.proj-side{padding:26px 20px}
+  .two-col{grid-template-columns:1fr}
+  .og-col{padding:26px 20px}
+  footer{padding:32px 20px}
+  .hero-l{padding:96px 20px 56px}
+  .hero-kpis{flex-wrap:wrap}
+  .kpi{padding:11px 18px}
+  .value-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-brand" href="#">
+    <span class="nav-mono">// <span>Autumn025-max</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ongoing">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <a class="nav-gh" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </li>
+    <li><div class="avail-pill"><div class="avail-dot"></div>Open to Offers</div></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Electronics Design &amp; Simulation Engineer</span></div>
+    <h1>Hardware<br>that works<br><em>first time.</em></h1>
+    <p class="hero-sub">Senior EDA engineer — eight years designing power electronics, precision analogue circuits, and embedded systems from first-principle simulation to verified silicon.</p>
+    <div class="hero-kpis">
+      <div class="kpi"><span class="kpi-n">8+</span><span class="kpi-l">Years</span></div>
+      <div class="kpi"><span class="kpi-n">4–8L</span><span class="kpi-l">PCB Stackups</span></div>
+      <div class="kpi"><span class="kpi-n">91%</span><span class="kpi-l">Peak Efficiency</span></div>
+      <div class="kpi"><span class="kpi-n">−103</span><span class="kpi-l">dBc THD+N</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Hire Me</a>
+      <a href="#projects" class="btn-secondary">View Projects</a>
+      <a class="btn-gh" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <canvas id="hcv"></canvas>
+    <div class="hero-emblem">
+      <div class="emblem-ring"><div class="emblem-text">KiCAD<br>&amp;<br>Ngspice</div></div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-line"></div><span>scroll</span></div>
+  </div>
+</section>
+
+<!-- VALUE STRIP -->
+<section id="value">
+  <div class="sw" style="padding-top:60px;padding-bottom:60px">
+    <div class="value-grid reveal">
+      <div class="val-item">
+        <span class="val-icon">⚡</span>
+        <div class="val-title">Simulation-First Workflow</div>
+        <p class="val-body">Every topology is verified in Ngspice or Qucs-S before a trace is routed. Failure modes are caught in software, not on the bench.</p>
+      </div>
+      <div class="val-item">
+        <span class="val-icon">📐</span>
+        <div class="val-title">Production-Ready PCBs</div>
+        <p class="val-body">4–8 layer stackups with controlled impedance, thermal management, and DFM-clean Gerber output delivered to contract manufacturers.</p>
+      </div>
+      <div class="val-item">
+        <span class="val-icon">🔬</span>
+        <div class="val-title">Measured Results</div>
+        <p class="val-body">Every claim in this portfolio has a bench measurement behind it. Efficiency figures, ripple specs, and noise floors are instrument-verified.</p>
+      </div>
+      <div class="val-item">
+        <span class="val-icon">🧠</span>
+        <div class="val-title">AI-Augmented Research</div>
+        <p class="val-body">Actively developing a GNN-based PCB routing advisor for KiCAD — applying machine learning to signal integrity constraints.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sw">
+    <div class="sh reveal"><span class="s-num">01</span><h2 class="s-title">Engineer's <em>Profile</em></h2><div class="s-rule"></div></div>
+    <div class="about-grid">
+      <div class="about-copy reveal d1">
+        <p>I am a senior EDA engineer with over <strong>eight years of hands-on experience</strong> spanning power electronics, analog circuit design, embedded systems, and RF subsystems. My work lives at the intersection of rigorous simulation and practical hardware reality.</p>
+        <p>My workflow is <em>simulation-first</em>: before a single trace is routed, I validate topology behaviour in Ngspice or Qucs-S, targeting known failure modes — loop instability, thermal runaway, ground bounce, and EMI susceptibility. The simulation model is a living document that must match bench measurement.</p>
+        <p>On the PCB side I work primarily in <strong>KiCAD</strong> for multi-layer layouts (4–8 layer stackups), applying controlled-impedance routing, split-plane strategies, and via stitching as deliberate engineering decisions. I have shipped hardware through full <strong>DFM/DFA review cycles</strong> to contract manufacturers and know the gap between a clean schematic and a board that survives a production line.</p>
+        <p>My professional standard is simple: a design that <strong>hits specification first time</strong>, or carries a documented, traceable audit trail of every deviation, root cause, and correction.</p>
+        <div class="tools-bar">
+          <div class="tools-label">Primary Toolchain</div>
+          <div class="tool-row">
+            <span class="tool-chip">KiCAD 7/8</span><span class="tool-chip">Ngspice</span><span class="tool-chip">Qucs-S</span><span class="tool-chip">LibrePCB</span><span class="tool-chip">STM32CubeIDE</span><span class="tool-chip">Saturn PCB Toolkit</span><span class="tool-chip">Python / pcbnew API</span><span class="tool-chip">PyTorch Geometric</span>
+          </div>
+        </div>
+        <div class="gh-callout">
+          <span class="gh-callout-text">Source files, simulation netlists &amp; Gerbers available on <strong>GitHub</strong></span>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            github.com/Autumn025-max
+          </a>
+        </div>
+      </div>
+      <div class="skills-panel reveal d2">
+        <div><div class="sk-title">PCB Design</div><ul class="sk-list"><li>Multi-layer stackup planning (4L, 6L, 8L)</li><li>Controlled impedance — microstrip &amp; stripline</li><li>Split-plane &amp; star-point grounding architectures</li><li>Differential pair routing, length matching</li><li>Thermal via arrays, copper pour strategy</li><li>DRC, Gerber/ODB++ generation, DFM review</li></ul></div>
+        <div><div class="sk-title">Simulation</div><ul class="sk-list"><li>AC — Bode/phase, Middlebrook loop injection</li><li>Transient — startup, load-step, inrush</li><li>Monte Carlo tolerance sweeps (1000+ runs)</li><li>S-parameter &amp; RF matching (Qucs-S)</li><li>Noise — spot noise, integrated noise floor</li></ul></div>
+        <div><div class="sk-title">Hardware</div><ul class="sk-list"><li>DC-DC converters — buck, boost, SEPIC</li><li>Loop compensation — Type II/III, phase margin</li><li>Instrumentation amplifiers, active filters</li><li>STM32 / RP2040 / ATSAMD51 embedded systems</li><li>LoRa / SPI / I²C / USB-FS peripheral layout</li><li>EMI mitigation — ferrite beads, spread-spectrum</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sw">
+    <div class="sh reveal"><span class="s-num">02</span><h2 class="s-title">Selected <em>Projects</em></h2><div class="s-rule"></div></div>
+    <div class="tab-bar reveal">
+      <button class="t-btn on" onclick="tab(0)">01 — Buck Converter</button>
+      <button class="t-btn" onclick="tab(1)">02 — ADC Front-End</button>
+      <button class="t-btn" onclick="tab(2)">03 — RF Front-End</button>
+      <button class="t-btn" onclick="tab(3)">04 — LoRa Node</button>
+      <button class="t-btn" onclick="tab(4)">05 — BPF Analysis</button>
+    </div>
+
+    <!-- P1 -->
+    <div class="proj-panel on" id="p0">
+      <div class="proj-card">
+        <div class="proj-main">
+          <div class="proj-idx">Project 01 — Power Electronics</div>
+          <div class="proj-title">5 V / 3 A Synchronous Buck Converter</div>
+          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag g">Ngspice</span><span class="ptag">4-Layer PCB</span><span class="ptag">TPS54340</span></div>
+          <p class="proj-obj">High-efficiency synchronous buck converter, 9–18 V input, 5 V / 3 A continuous output. Target: &gt;90% efficiency, &lt;20 mV output ripple, phase margin &gt;45°, full DFM output for contract manufacture.</p>
+          <div class="two-col">
+            <div>
+              <div class="col-title">Engineering Challenges</div>
+              <ul class="col-list">
+                <li>Sustained oscillation at light load (&lt;300 mA) during DCM transition — phase margin not verified outside CCM</li>
+                <li>60 mV undershoot on 1 A/µs load steps — crossover frequency too slow at 8 kHz for the output capacitance</li>
+                <li>Low-side FET (SOT-23-6) hit <strong>94°C</strong> at 3 A / 30°C ambient, exceeding the 25°C temperature-rise budget</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">Solutions Implemented</div>
+              <ul class="col-list">
+                <li>Ngspice DCM averaged-switch AC model; <strong>47 pF feed-forward cap</strong> added +15° phase boost at crossover — oscillation eliminated</li>
+                <li>Output capacitance raised to 330 µF; crossover raised to 18 kHz — undershoot reduced to 18 mV, bench-verified</li>
+                <li>Migrated to <strong>DFN-8 Si7308DN</strong> (RDS(on) 9.4 mΩ) + 7×7 thermal via array — FET: 61°C at full load</li>
+              </ul>
+            </div>
+          </div>
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>Target</th><th>Measured</th></tr></thead>
+            <tbody>
+              <tr><td>Efficiency @ 12 V → 5 V / 3 A</td><td>&gt;90%</td><td class="pass">91.4%</td></tr>
+              <tr><td>Output ripple (steady state)</td><td>&lt;20 mV p-p</td><td class="pass">14 mV p-p</td></tr>
+              <tr><td>Load-step undershoot (1 A/µs)</td><td>&lt;30 mV</td><td class="pass">18 mV</td></tr>
+              <tr><td>Phase margin (CCM)</td><td>&gt;45°</td><td class="pass">48°</td></tr>
+              <tr><td>FET temperature @ 3 A, 30°C ambient</td><td>&lt;65°C</td><td class="pass">61°C</td></tr>
+              <tr><td>PCB area</td><td>&lt;25 cm²</td><td class="pass">18.4 cm²</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="proj-side">
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">Ngspice</span><span class="sb-chip">TPS54340</span><span class="sb-chip">Si7308DN</span><span class="sb-chip">4-Layer</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files">
+            <span class="sb-file">kicad / schematic</span><span class="sb-file">kicad / 4L-pcb-layout</span><span class="sb-file">sim / ngspice-ac-analysis</span><span class="sb-file">sim / transient-load-step</span><span class="sb-file">sim / dcm-stability</span><span class="sb-file">fab / gerbers-drill</span><span class="sb-file">fab / bom-assembly</span><span class="sb-file">docs / thermal-analysis</span><span class="sb-file">docs / compensator-design</span>
+          </div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="proj-panel" id="p1">
+      <div class="proj-card">
+        <div class="proj-main">
+          <div class="proj-idx">Project 02 — Precision Analogue</div>
+          <div class="proj-title">4-Channel 24-bit ADC Front-End Board</div>
+          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag g">Ngspice</span><span class="ptag">6-Layer PCB</span><span class="ptag">ADS131M04</span></div>
+          <p class="proj-obj">Precision front-end conditioning four ±10 V industrial channels to 0–3.3 V differential for ADS131M04 24-bit ADC. Target: THD+N &lt;−100 dBc at 1 kHz, CMRR &gt;80 dB to 10 kHz.</p>
+          <div class="two-col">
+            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>Channel isolation only −62 dB at 10 kHz on 4-layer prototype — shared return currents through common ground pour</li><li>OPA2134 Sallen-Key filter showed <strong>1.8 dB gain peaking</strong> at 40 kHz — rising output impedance into capacitive load</li><li>Resistor divider RC = 2.4 µs caused −4 LSB systematic offset at 512 ksps, varying with prior sample amplitude</li></ul></div>
+            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li><strong>6-layer stackup</strong> with dedicated analogue ground plane; independent trace returns per INA826 to star-ground under ADC</li><li>Substituted <strong>OPA1612</strong> — Ngspice macromodel confirmed flat response; bench FFT verified −103.4 dBc</li><li>Reduced divider to 2.2 kΩ (RC = 530 ns); 1 µF VREF bypass — systematic offset fully eliminated</li></ul></div>
+          </div>
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <tbody>
+              <tr><td>THD+N @ 1 kHz, −1 dBFS</td><td>&lt;−100 dBc</td><td class="pass">−103.4 dBc</td></tr>
+              <tr><td>CMRR @ 10 kHz</td><td>&gt;80 dB</td><td class="pass">86 dB</td></tr>
+              <tr><td>Channel-to-channel isolation @ 10 kHz</td><td>&gt;80 dB</td><td class="pass">86 dB</td></tr>
+              <tr><td>Noise floor (RTI, 1 Hz–10 kHz)</td><td>&lt;200 nV RMS</td><td class="pass">148 nV RMS</td></tr>
+              <tr><td>Input offset drift</td><td>&lt;5 µV/°C</td><td class="pass">3.8 µV/°C</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="proj-side">
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">Ngspice</span><span class="sb-chip">INA826</span><span class="sb-chip">OPA1612</span><span class="sb-chip">ADS131M04</span><span class="sb-chip">6-Layer</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">kicad / 6L-pcb-layout</span><span class="sb-file">sim / ngspice-noise</span><span class="sb-file">sim / ac-bode-filter</span><span class="sb-file">sim / cmrr-simulation</span><span class="sb-file">cal / offset-gain-trim</span><span class="sb-file">docs / ground-architecture</span><span class="sb-file">docs / cmrr-test-method</span></div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="proj-panel" id="p2">
+      <div class="proj-card">
+        <div class="proj-main">
+          <div class="proj-idx">Project 03 — RF Design</div>
+          <div class="proj-title">433 MHz ASK/OOK RF Front-End</div>
+          <div class="proj-tags"><span class="ptag g">Qucs-S</span><span class="ptag g">LibrePCB</span><span class="ptag">2-Layer CPWG</span><span class="ptag">433.92 MHz ISM</span></div>
+          <p class="proj-obj">PA output matching network and receiver bandpass filter for a 433.92 MHz OOK transceiver. Target: PA output &gt;+10 dBm into 50 Ω, &lt;−40 dBc second harmonic, RX filter insertion loss &lt;1.5 dB.</p>
+          <div class="two-col">
+            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>Multilayer chip inductors — Q ≈ 18 at 433 MHz; harmonic suppression degraded from −45 dBc (ideal) to −31 dBc with realistic Q</li><li>Varactor AFC pulled PA output ±220 kHz during OOK modulation, causing demodulation failures at range</li><li>Post-fabrication TDR: CPWG measured <strong>44 Ω</strong> — board house Dk = 4.1, not the assumed 4.5</li></ul></div>
+            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Switched to <strong>Coilcraft 0402CS air-core</strong> (Q ≈ 48); Qucs-S model updated — harmonic suppression: −42 dBc</li><li>Emitter-follower buffer (2N3904, Class A, Zout ≈ 12 Ω) between PA and filter — pulling reduced to &lt;±8 kHz</li><li>Recalculated CPWG with Dk = 4.08; trace width 1.6 → 1.76 mm — TDR: 50.2 Ω</li></ul></div>
+          </div>
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <tbody>
+              <tr><td>PA output power into 50 Ω</td><td>&gt;+10 dBm</td><td class="pass">+11.2 dBm</td></tr>
+              <tr><td>2nd harmonic suppression</td><td>&lt;−40 dBc</td><td class="pass">−42.5 dBc</td></tr>
+              <tr><td>PA efficiency (Class C)</td><td>&gt;38%</td><td class="pass">41%</td></tr>
+              <tr><td>RX filter insertion loss</td><td>&lt;1.5 dB</td><td class="pass">1.1 dB</td></tr>
+              <tr><td>Link range (open field)</td><td>&gt;50 m</td><td class="pass">68 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="proj-side">
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">Qucs-S</span><span class="sb-chip">LibrePCB</span><span class="sb-chip">MMBR941M</span><span class="sb-chip">BB837</span><span class="sb-chip">CPWG 50Ω</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">librepce / schematic</span><span class="sb-file">qucs-s / s-parameter-sim</span><span class="sb-file">qucs-s / bpf-synthesis</span><span class="sb-file">qucs-s / lpf-harmonic-sim</span><span class="sb-file">docs / cpwg-impedance-calc</span><span class="sb-file">docs / tdr-results</span></div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="proj-panel" id="p3">
+      <div class="proj-card">
+        <div class="proj-main">
+          <div class="proj-idx">Project 04 — Embedded Systems</div>
+          <div class="proj-title">STM32 Battery-Powered LoRa Sensor Node</div>
+          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag">4-Layer PCB</span><span class="ptag">STM32L031K6</span><span class="ptag">Ultra-Low Power</span></div>
+          <p class="proj-obj">Low-power wireless sensor node: STM32L031K6 + RFM95W LoRa + BME280 + LiPo charge/fuel-gauge. Target: &lt;25 µA average sleep current at 1 measurement/minute, PCB &lt;35 cm².</p>
+          <div class="two-col">
+            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>RFM95W SPI clock (8 MHz) coupled through power plane into STM32 ADC reference — <strong>±3 LSB noise</strong> on 12-bit VBAT</li><li>Sleep current 68 µA vs. 25 µA target — HAL left GPIO pull-ups active; radio SPI CS unenforced in STOP mode</li><li>MCP73831 began charging immediately on USB insertion with no low-temperature LiPo derating</li></ul></div>
+            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Radio load-switched off before ADC sampling; reads in 200 µs quiet window — noise floor: <strong>±0.5 LSB</strong></li><li>STOP entry rewritten: all unused GPIO → analogue-mode; radio forced to SPI SLEEP — sleep current: 18.2 µA</li><li>NTC thermistor on MCP73831 THERM pin — charge inhibited below 5°C and above 44°C</li></ul></div>
+          </div>
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <tbody>
+              <tr><td>Average sleep current</td><td>&lt;25 µA</td><td class="pass">18.2 µA</td></tr>
+              <tr><td>Estimated battery life (1100 mAh)</td><td>&gt;800 h</td><td class="pass">~1,010 h</td></tr>
+              <tr><td>ADC noise on VBAT</td><td>&lt;2 LSB</td><td class="pass">0.6 LSB</td></tr>
+              <tr><td>PCB area</td><td>&lt;35 cm²</td><td class="pass">16.6 cm²</td></tr>
+              <tr><td>Over-temperature charge cutoff</td><td>40–45°C</td><td class="pass">44°C</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="proj-side">
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">STM32L031</span><span class="sb-chip">RFM95W</span><span class="sb-chip">TPS62740</span><span class="sb-chip">4-Layer</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">kicad / 4L-pcb-layout</span><span class="sb-file">firmware / low-power-hal</span><span class="sb-file">firmware / lorawan-stack</span><span class="sb-file">firmware / stop-entry-routine</span><span class="sb-file">docs / power-budget</span><span class="sb-file">docs / ntc-curve-calc</span></div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="proj-panel" id="p4">
+      <div class="proj-card">
+        <div class="proj-main">
+          <div class="proj-idx">Project 05 — Simulation &amp; Analysis</div>
+          <div class="proj-title">MFB Bandpass Filter — Monte Carlo Tolerance Study</div>
+          <div class="proj-tags"><span class="ptag g">Ngspice</span><span class="ptag g">KiCAD</span><span class="ptag">1000-Run Monte Carlo</span><span class="ptag">fc = 1 kHz · Q = 10</span></div>
+          <p class="proj-obj">2nd-order MFB bandpass filter: fc = 1 kHz ±5 Hz, Q = 10, 0 dB passband gain. Quantify component tolerances via 1000-run Monte Carlo; select component grade mix to meet ±50 Hz fc production spread.</p>
+          <div class="two-col">
+            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>5% resistors on R3 (∂Q/∂R3 = 1.8): Monte Carlo Q spanned 7.2–13.6 — ±36% of nominal vs. ±10% requirement</li><li>X7R capacitors caused <strong>+18 Hz fc drift</strong> over 20–70°C — up to −4% capacitance shift at 70°C</li><li>Realistic OPA2134 SPICE model showed +0.3 dB gain error and +4 Hz fc shift vs. ideal — GBWP interaction not previously documented</li></ul></div>
+            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Monte Carlo-guided selective upgrade: <strong>R3 → 0.1%</strong> (Vishay TNPW0402), R1/R2 → 1% only — Q: 9.4–10.7; fc spread ±24 Hz (3σ)</li><li>Replaced X7R with <strong>C0G / NP0</strong> (±30 ppm/°C) — drift reduced from +18 Hz to +2.1 Hz over 50°C span</li><li>Parametric GBWP sweep: any substitute with GBWP &gt;3 MHz introduces &lt;1 Hz shift — constraint added to BOM</li></ul></div>
+          </div>
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>Requirement</th><th>Monte Carlo (3σ)</th><th>Bench (5 units)</th></tr></thead>
+            <tbody>
+              <tr><td>Centre frequency accuracy</td><td>1000 ±50 Hz</td><td class="pass">1000 ±24 Hz</td><td class="pass">1000 ±19 Hz</td></tr>
+              <tr><td>Q production spread</td><td>10 ±10%</td><td class="pass">9.4 – 10.7</td><td class="pass">9.7 – 10.4</td></tr>
+              <tr><td>fc temperature drift (20–70°C)</td><td>&lt;10 Hz</td><td>—</td><td class="pass">+2.1 Hz</td></tr>
+              <tr><td>Passband gain</td><td>0 ±0.5 dB</td><td class="pass">−0.3 dB nom.</td><td class="pass">−0.28 dB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="proj-side">
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">Ngspice</span><span class="sb-chip">KiCAD</span><span class="sb-chip">OPA2134</span><span class="sb-chip">C0G/NP0</span><span class="sb-chip">1000 runs</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">sim / montecarlo-1000-runs</span><span class="sb-file">sim / sensitivity-sweep</span><span class="sb-file">sim / nominal-ac-bode</span><span class="sb-file">kicad / validation-pcb</span><span class="sb-file">analysis / histogram-plots.py</span><span class="sb-file">docs / component-selection</span></div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONGOING -->
+<section id="ongoing">
+  <div class="sw">
+    <div class="sh reveal"><span class="s-num">03</span><h2 class="s-title">Current <em>Research</em></h2><div class="s-rule"></div></div>
+    <div class="og-card reveal">
+      <div class="og-header">
+        <div>
+          <div class="og-status"><div class="s-dot"></div>Active Development — Phase 2 of 3</div>
+          <div class="og-title">AI-Assisted PCB Routing Optimisation</div>
+          <div class="og-sub">KiCAD Plugin · Graph Neural Network · Signal Integrity Advisor</div>
+        </div>
+        <div class="prog-area">
+          <div class="prog-item"><div class="prog-head"><span>Phase 1 — Audit Plugin</span><span>Complete</span></div><div class="prog-track"><div class="prog-fill" data-w="100" style="width:0"></div></div></div>
+          <div class="prog-item"><div class="prog-head"><span>Phase 2 — GNN Model</span><span>62%</span></div><div class="prog-track"><div class="prog-fill" data-w="62" style="width:0"></div></div></div>
+          <div class="prog-item"><div class="prog-head"><span>Phase 3 — Suggestions</span><span>Planned</span></div><div class="prog-track"><div class="prog-fill" data-w="5" style="width:0"></div></div></div>
+        </div>
+      </div>
+      <div class="og-body">
+        <div class="og-col"><div class="og-col-title">Phase 1 — Complete</div><ul class="og-list"><li>Python <code>pcbnew</code> plugin generating automated SI audit reports: split-plane crossings, missing HF decoupling, unstitched ground regions, differential pair length mismatches</li><li>Dataset of <strong>42 annotated KiCAD PCBs</strong> with 6-criterion SI rubric from open repositories</li><li>Rule-based audit: <strong>94% recall</strong> on critical SI violations, 76% precision on 8 known-good production boards</li></ul></div>
+        <div class="og-col"><div class="og-col-title">Phase 2 — In Progress</div><ul class="og-list"><li>GNN (PyTorch Geometric) classifying routing regions as SI-compliant / non-compliant — <strong>81% validation accuracy</strong> at 30 epochs on held-out test set</li><li>GNN inference rendered as a live heatmap overlay on a custom KiCAD PCB layer — highlights risk before routing is committed</li><li>Bottleneck: dataset size — procedural synthetic PCB generation via <code>pcbnew</code> scripting under development to scale training data</li></ul></div>
+        <div class="og-col"><div class="og-col-title">Phase 3 — Planned</div><ul class="og-list"><li>Interactive suggestion mode: violation → 1–3 corrective layout proposals (via stitching, pour extension, repositioning) as DRC-style markers in KiCAD</li><li>Natural-language rationale layer — e.g. <em>"Return current will detour 14 mm — estimated noise increase ~8 mV at 10 MHz"</em></li><li>Open-source release via <strong>KiCAD PCM</strong> with full dataset &amp; model weights at <a href="https://github.com/Autumn025-max" target="_blank" style="color:var(--gold);text-decoration:none">github.com/Autumn025-max</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sw">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <h2>Let's build<br>something<br><em>precise.</em></h2>
+        <p>I am currently open to senior and principal EDA engineering roles — full-time, contract, or consulting. If you need hardware that ships right first time, let's talk.</p>
+        <div class="contact-links">
+          <a class="c-link" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
+            <div class="c-link-icon"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></div>
+            <div class="c-link-body"><span class="c-link-label">GitHub</span><span class="c-link-value">github.com/Autumn025-max</span></div>
+          </a>
+          <a class="c-link" href="mailto:contact@example.com">
+            <div class="c-link-icon"><svg viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></div>
+            <div class="c-link-body"><span class="c-link-label">Email</span><span class="c-link-value">Get in touch directly</span></div>
+          </a>
+          <a class="c-link" href="https://linkedin.com" target="_blank" rel="noopener">
+            <div class="c-link-icon"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="c-link-body"><span class="c-link-label">LinkedIn</span><span class="c-link-value">Connect professionally</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right reveal d2">
+        <div class="offer-item">
+          <div class="offer-tag">Role Type</div>
+          <div class="offer-title">Senior / Principal EDA Engineer</div>
+          <div class="offer-body">PCB design lead, power electronics specialist, analogue design engineer, or simulation/SI engineer roles</div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-tag">Engagement</div>
+          <div class="offer-title">Full-time · Contract · Consulting</div>
+          <div class="offer-body">Available for long-term employment, project-based contract work, or targeted consulting on specific hardware challenges</div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-tag">Domain Strength</div>
+          <div class="offer-title">Power Electronics &amp; Precision Analogue</div>
+          <div class="offer-body">DC-DC converter design, ultra-low-noise measurement systems, RF front-ends, ultra-low-power embedded hardware</div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-tag">Research Interest</div>
+          <div class="offer-title">AI-Driven EDA Tooling</div>
+          <div class="offer-body">Open to roles at organisations investing in next-generation PCB design automation, machine learning for hardware, or intelligent CAD tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="f-name">Autumn Max</span>
+    <span class="f-role">Electronics Design &amp; Simulation Engineer</span>
+  </div>
+  <div class="f-right">
+    <a class="f-gh-link" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      github.com/Autumn025-max
+    </a>
+    <span class="f-tools">KiCAD · Ngspice · Qucs-S · LibrePCB · STM32CubeIDE</span>
+    <span class="f-copy">© 2025 Autumn Max — All projects represent original design and simulation work</span>
+  </div>
+</footer>
+
+<script>
+/* cursor */
+const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+let rx=0,ry=0,mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='.75'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.opacity='.4'});
+});
+
+/* nav scroll */
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+/* hero canvas */
+const cv=document.getElementById('hcv'),cx2=cv.getContext('2d');
+let W,H,pts=[],t=0;
+function init(){
+  W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;pts=[];
+  const cols=Math.ceil(W/56),rows=Math.ceil(H/56);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)
+    if(Math.random()>.5)pts.push({x:c*56+(Math.random()-.5)*12,y:r*56+(Math.random()-.5)*12,ph:Math.random()*Math.PI*2});
+}
+function draw(){
+  cx2.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    pts.filter((q,j)=>j!==i&&Math.hypot(q.x-p.x,q.y-p.y)<100).slice(0,2).forEach(q=>{
+      if(q.x<p.x||(q.x===p.x&&q.y<p.y))return;
+      const a=.08+.06*Math.sin(t*.5+p.ph);
+      cx2.strokeStyle=`rgba(201,170,113,${a})`;cx2.lineWidth=.7;
+      cx2.beginPath();cx2.moveTo(p.x,p.y);
+      Math.random()>.5?(cx2.lineTo(q.x,p.y),cx2.lineTo(q.x,q.y)):cx2.lineTo(q.x,q.y);
+      cx2.stroke();
+    });
+    const a=.28+.1*Math.sin(t*.8+p.ph);
+    cx2.fillStyle=`rgba(201,170,113,${a})`;
+    cx2.beginPath();cx2.arc(p.x,p.y,1.5,0,Math.PI*2);cx2.fill();
+  });
+  t+=.011;
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+new ResizeObserver(init).observe(document.querySelector('.hero-r'));
+init();
+
+/* tabs */
+function tab(i){
+  document.querySelectorAll('.t-btn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.proj-panel').forEach((p,j)=>p.classList.toggle('on',j===i));
+}
+
+/* reveal */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* progress */
+const pobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.prog-fill').forEach(f=>f.style.width=f.dataset.w+'%')});
+},{threshold:.3});
+pobs.observe(document.querySelector('.og-card'));
+</script>
+</body>
+</html>
