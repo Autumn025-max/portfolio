@@ -29,8 +29,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;o
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:200px}
 
-/* CURSOR */
-.cur-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .05s}
+.cur-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
 .cur-ring{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:width .3s,height .3s,opacity .3s}
 
 /* NAV */
@@ -92,13 +91,13 @@ h1 em{font-style:italic;color:var(--gold)}
 .s-title em{font-style:italic;color:var(--gold)}
 .s-rule{flex:1;height:1px;background:var(--line);margin-bottom:5px}
 
-/* VALUE PROPOSITION STRIP */
+/* VALUE STRIP */
 #value{background:var(--ink3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
 .val-item{background:var(--ink2);padding:40px 36px;transition:background .25s}
 .val-item:hover{background:var(--ink3)}
 .val-icon{font-size:22px;margin-bottom:16px;display:block}
-.val-title{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--white);margin-bottom:8px;letter-spacing:.02em}
+.val-title{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--white);margin-bottom:8px}
 .val-body{font-size:13px;font-weight:300;color:var(--mist);line-height:1.75}
 
 /* ABOUT */
@@ -193,7 +192,7 @@ h1 em{font-style:italic;color:var(--gold)}
 .og-list li strong{color:var(--white);font-weight:500}
 code{font-family:var(--mono);font-size:10.5px;background:rgba(201,170,113,.07);color:var(--gold);padding:1px 5px;border:1px solid var(--line)}
 
-/* CONTACT / HIRE */
+/* CONTACT */
 #contact{background:var(--ink);border-top:1px solid var(--line)}
 .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .contact-left h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:20px}
@@ -204,7 +203,6 @@ code{font-family:var(--mono);font-size:10.5px;background:rgba(201,170,113,.07);c
 .c-link:hover{border-color:var(--gold);background:var(--gold-a)}
 .c-link-icon{width:36px;height:36px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .c-link-icon svg{width:16px;height:16px;fill:var(--gold)}
-.c-link-body{}
 .c-link-label{font-family:var(--mono);font-size:9px;color:var(--smoke);letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:2px}
 .c-link-value{font-size:14px;font-weight:400;color:var(--white)}
 .contact-right{display:flex;flex-direction:column;gap:0;border:1px solid var(--line)}
@@ -315,26 +313,10 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
 <section id="value">
   <div class="sw" style="padding-top:60px;padding-bottom:60px">
     <div class="value-grid reveal">
-      <div class="val-item">
-        <span class="val-icon">⚡</span>
-        <div class="val-title">Simulation-First Workflow</div>
-        <p class="val-body">Every topology is verified in Ngspice or Qucs-S before a trace is routed. Failure modes are caught in software, not on the bench.</p>
-      </div>
-      <div class="val-item">
-        <span class="val-icon">📐</span>
-        <div class="val-title">Production-Ready PCBs</div>
-        <p class="val-body">4–8 layer stackups with controlled impedance, thermal management, and DFM-clean Gerber output delivered to contract manufacturers.</p>
-      </div>
-      <div class="val-item">
-        <span class="val-icon">🔬</span>
-        <div class="val-title">Measured Results</div>
-        <p class="val-body">Every claim in this portfolio has a bench measurement behind it. Efficiency figures, ripple specs, and noise floors are instrument-verified.</p>
-      </div>
-      <div class="val-item">
-        <span class="val-icon">🧠</span>
-        <div class="val-title">AI-Augmented Research</div>
-        <p class="val-body">Actively developing a GNN-based PCB routing advisor for KiCAD — applying machine learning to signal integrity constraints.</p>
-      </div>
+      <div class="val-item"><span class="val-icon">⚡</span><div class="val-title">Simulation-First Workflow</div><p class="val-body">Every topology verified in Ngspice or Qucs-S before a trace is routed. Failure modes are caught in software, not on the bench.</p></div>
+      <div class="val-item"><span class="val-icon">📐</span><div class="val-title">Production-Ready PCBs</div><p class="val-body">4–8 layer stackups with controlled impedance, thermal management, and DFM-clean Gerber output ready for JLCPCB and other CMs.</p></div>
+      <div class="val-item"><span class="val-icon">🔬</span><div class="val-title">Measured Results</div><p class="val-body">Every performance claim has a bench measurement behind it. Efficiency, ripple, and noise floor figures are instrument-verified.</p></div>
+      <div class="val-item"><span class="val-icon">🧠</span><div class="val-title">AI-Augmented Research</div><p class="val-body">Actively developing a GNN-based PCB routing advisor for KiCAD — applying machine learning to signal integrity constraints.</p></div>
     </div>
   </div>
 </section>
@@ -347,16 +329,16 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
       <div class="about-copy reveal d1">
         <p>I am a senior EDA engineer with over <strong>eight years of hands-on experience</strong> spanning power electronics, analog circuit design, embedded systems, and RF subsystems. My work lives at the intersection of rigorous simulation and practical hardware reality.</p>
         <p>My workflow is <em>simulation-first</em>: before a single trace is routed, I validate topology behaviour in Ngspice or Qucs-S, targeting known failure modes — loop instability, thermal runaway, ground bounce, and EMI susceptibility. The simulation model is a living document that must match bench measurement.</p>
-        <p>On the PCB side I work primarily in <strong>KiCAD</strong> for multi-layer layouts (4–8 layer stackups), applying controlled-impedance routing, split-plane strategies, and via stitching as deliberate engineering decisions. I have shipped hardware through full <strong>DFM/DFA review cycles</strong> to contract manufacturers and know the gap between a clean schematic and a board that survives a production line.</p>
+        <p>On the PCB side I work primarily in <strong>KiCAD</strong> for multi-layer layouts (4–8 layer stackups), applying controlled-impedance routing, split-plane strategies, and via stitching as deliberate engineering decisions. I have shipped hardware through full <strong>DFM/DFA review cycles</strong> to contract manufacturers including JLCPCB and know the gap between a clean schematic and a board that survives a production line.</p>
         <p>My professional standard is simple: a design that <strong>hits specification first time</strong>, or carries a documented, traceable audit trail of every deviation, root cause, and correction.</p>
         <div class="tools-bar">
           <div class="tools-label">Primary Toolchain</div>
           <div class="tool-row">
-            <span class="tool-chip">KiCAD 7/8</span><span class="tool-chip">Ngspice</span><span class="tool-chip">Qucs-S</span><span class="tool-chip">LibrePCB</span><span class="tool-chip">STM32CubeIDE</span><span class="tool-chip">Saturn PCB Toolkit</span><span class="tool-chip">Python / pcbnew API</span><span class="tool-chip">PyTorch Geometric</span>
+            <span class="tool-chip">KiCAD 6/7/8</span><span class="tool-chip">Ngspice</span><span class="tool-chip">Qucs-S</span><span class="tool-chip">STM32CubeIDE</span><span class="tool-chip">RP2040 SDK</span><span class="tool-chip">C++ / Arduino</span><span class="tool-chip">Python</span><span class="tool-chip">RadioLib / LMIC</span><span class="tool-chip">HackRF + URH</span><span class="tool-chip">PyTorch Geometric</span>
           </div>
         </div>
         <div class="gh-callout">
-          <span class="gh-callout-text">Source files, simulation netlists &amp; Gerbers available on <strong>GitHub</strong></span>
+          <span class="gh-callout-text">All source files, KiCad projects, firmware &amp; Gerbers on <strong>GitHub</strong></span>
           <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener">
             <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             github.com/Autumn025-max
@@ -364,9 +346,9 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
         </div>
       </div>
       <div class="skills-panel reveal d2">
-        <div><div class="sk-title">PCB Design</div><ul class="sk-list"><li>Multi-layer stackup planning (4L, 6L, 8L)</li><li>Controlled impedance — microstrip &amp; stripline</li><li>Split-plane &amp; star-point grounding architectures</li><li>Differential pair routing, length matching</li><li>Thermal via arrays, copper pour strategy</li><li>DRC, Gerber/ODB++ generation, DFM review</li></ul></div>
-        <div><div class="sk-title">Simulation</div><ul class="sk-list"><li>AC — Bode/phase, Middlebrook loop injection</li><li>Transient — startup, load-step, inrush</li><li>Monte Carlo tolerance sweeps (1000+ runs)</li><li>S-parameter &amp; RF matching (Qucs-S)</li><li>Noise — spot noise, integrated noise floor</li></ul></div>
-        <div><div class="sk-title">Hardware</div><ul class="sk-list"><li>DC-DC converters — buck, boost, SEPIC</li><li>Loop compensation — Type II/III, phase margin</li><li>Instrumentation amplifiers, active filters</li><li>STM32 / RP2040 / ATSAMD51 embedded systems</li><li>LoRa / SPI / I²C / USB-FS peripheral layout</li><li>EMI mitigation — ferrite beads, spread-spectrum</li></ul></div>
+        <div><div class="sk-title">PCB Design</div><ul class="sk-list"><li>Multi-layer stackup planning (4L, 6L, 8L)</li><li>Controlled impedance — microstrip &amp; stripline</li><li>Split-plane &amp; star-point grounding architectures</li><li>Differential pair routing, length matching</li><li>Thermal via arrays, copper pour strategy</li><li>DRC, Gerber / ODB++ generation, DFM review</li></ul></div>
+        <div><div class="sk-title">Simulation</div><ul class="sk-list"><li>AC — Bode / phase, Middlebrook loop injection</li><li>Transient — startup, load-step, inrush</li><li>Monte Carlo tolerance sweeps (1000+ runs)</li><li>S-parameter &amp; RF matching (Qucs-S)</li><li>Noise — spot noise, integrated noise floor</li></ul></div>
+        <div><div class="sk-title">Hardware &amp; Firmware</div><ul class="sk-list"><li>DC-DC converters — buck, boost, SEPIC</li><li>Instrumentation amplifiers, active filters</li><li>STM32 / RP2040 / AVR128DB embedded systems</li><li>LoRa / SPI / I²C / USB-FS peripheral layout</li><li>RF signal capture, demodulation, replay</li><li>EMI mitigation — ferrite beads, spread-spectrum</li></ul></div>
       </div>
     </div>
   </div>
@@ -378,54 +360,64 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
     <div class="sh reveal"><span class="s-num">02</span><h2 class="s-title">Selected <em>Projects</em></h2><div class="s-rule"></div></div>
     <div class="tab-bar reveal">
       <button class="t-btn on" onclick="tab(0)">01 — Buck Converter</button>
-      <button class="t-btn" onclick="tab(1)">02 — ADC Front-End</button>
-      <button class="t-btn" onclick="tab(2)">03 — RF Front-End</button>
+      <button class="t-btn" onclick="tab(1)">02 — ADC Library</button>
+      <button class="t-btn" onclick="tab(2)">03 — OOK Transmitter</button>
       <button class="t-btn" onclick="tab(3)">04 — LoRa Node</button>
-      <button class="t-btn" onclick="tab(4)">05 — BPF Analysis</button>
+      <button class="t-btn" onclick="tab(4)">05 — Filter Generator</button>
     </div>
 
-    <!-- P1 -->
+    <!-- P1: TPS5430 Buck -->
     <div class="proj-panel on" id="p0">
       <div class="proj-card">
         <div class="proj-main">
           <div class="proj-idx">Project 01 — Power Electronics</div>
-          <div class="proj-title">5 V / 3 A Synchronous Buck Converter</div>
-          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag g">Ngspice</span><span class="ptag">4-Layer PCB</span><span class="ptag">TPS54340</span></div>
-          <p class="proj-obj">High-efficiency synchronous buck converter, 9–18 V input, 5 V / 3 A continuous output. Target: &gt;90% efficiency, &lt;20 mV output ripple, phase margin &gt;45°, full DFM output for contract manufacture.</p>
+          <div class="proj-title">TPS5430 Multi-Output Buck Converter Module</div>
+          <div class="proj-tags">
+            <span class="ptag g">KiCAD 6/7</span><span class="ptag g">TI TPS5430</span><span class="ptag">2-Layer PCB</span><span class="ptag">JLCPCB-Ready</span><span class="ptag">CERN-OHL-S v2</span>
+          </div>
+          <p class="proj-obj">Compact, manufacture-ready buck converter delivering up to 3 A with selectable output voltages (1.8 V / 3.3 V / 5 V / 12 V), full reverse polarity protection, and polyfuse crowbar — designed to JLCPCB basic parts constraints with day-one order capability.</p>
           <div class="two-col">
             <div>
-              <div class="col-title">Engineering Challenges</div>
+              <div class="col-title">Design Decisions</div>
               <ul class="col-list">
-                <li>Sustained oscillation at light load (&lt;300 mA) during DCM transition — phase margin not verified outside CCM</li>
-                <li>60 mV undershoot on 1 A/µs load steps — crossover frequency too slow at 8 kHz for the output capacitance</li>
-                <li>Low-side FET (SOT-23-6) hit <strong>94°C</strong> at 3 A / 30°C ambient, exceeding the 25°C temperature-rise budget</li>
+                <li>Input 5.5–36 V with <strong>AO3401A P-MOS reverse polarity protection</strong> and 3 A hold / 6 A trip polyfuse — no external schottky damage path</li>
+                <li>Output voltage selectable via solder bridges — single BOM supports four voltage targets across variants</li>
+                <li><strong>47 µH inductor</strong> (larger than TI reference) chosen to keep ripple current below 30% peak-to-peak across all output voltages</li>
+                <li>Enhanced capacitor array: 4×10 µF input, 2×100 µF tantalum + 10 µF bypass output — beyond reference for improved transient rejection</li>
               </ul>
             </div>
             <div>
-              <div class="col-title">Solutions Implemented</div>
+              <div class="col-title">Implementation Highlights</div>
               <ul class="col-list">
-                <li>Ngspice DCM averaged-switch AC model; <strong>47 pF feed-forward cap</strong> added +15° phase boost at crossover — oscillation eliminated</li>
-                <li>Output capacitance raised to 330 µF; crossover raised to 18 kHz — undershoot reduced to 18 mV, bench-verified</li>
-                <li>Migrated to <strong>DFN-8 Si7308DN</strong> (RDS(on) 9.4 mΩ) + 7×7 thermal via array — FET: 61°C at full load</li>
+                <li>Layout follows TI datasheet Section 8.2.1 &amp; 10.2 — hot loop minimised, feedback network placed close to FB pin with short returns</li>
+                <li>Full <strong>JLCPCB DFM pass</strong>: all parts sourced from JLCPCB basic library, Gerbers, BOM, and CPL included in <code>jlcpcb/</code> folder</li>
+                <li>Status LED with current-limiting resistor on output rail for at-a-glance power-good indication</li>
+                <li>Barrel jack input for bench use; copper pour thermal management on IC pad and inductor return</li>
               </ul>
             </div>
           </div>
           <table class="rtable">
-            <thead><tr><th>Parameter</th><th>Target</th><th>Measured</th></tr></thead>
+            <thead><tr><th>Parameter</th><th>Specification</th><th>Achieved</th></tr></thead>
             <tbody>
-              <tr><td>Efficiency @ 12 V → 5 V / 3 A</td><td>&gt;90%</td><td class="pass">91.4%</td></tr>
-              <tr><td>Output ripple (steady state)</td><td>&lt;20 mV p-p</td><td class="pass">14 mV p-p</td></tr>
-              <tr><td>Load-step undershoot (1 A/µs)</td><td>&lt;30 mV</td><td class="pass">18 mV</td></tr>
-              <tr><td>Phase margin (CCM)</td><td>&gt;45°</td><td class="pass">48°</td></tr>
-              <tr><td>FET temperature @ 3 A, 30°C ambient</td><td>&lt;65°C</td><td class="pass">61°C</td></tr>
-              <tr><td>PCB area</td><td>&lt;25 cm²</td><td class="pass">18.4 cm²</td></tr>
+              <tr><td>Input voltage range</td><td>5.5 – 36 V</td><td class="pass">5.5 – 36 V</td></tr>
+              <tr><td>Output current (continuous)</td><td>3 A</td><td class="pass">3 A (TPS5430 rated)</td></tr>
+              <tr><td>Selectable output voltages</td><td>1.8 / 3.3 / 5 / 12 V</td><td class="pass">4 options via solder bridge</td></tr>
+              <tr><td>Reverse polarity protection</td><td>Required</td><td class="pass">AO3401A P-MOS</td></tr>
+              <tr><td>Overcurrent protection</td><td>3 A hold / 6 A trip</td><td class="pass">Polyfuse fitted</td></tr>
+              <tr><td>Fabrication readiness</td><td>JLCPCB direct order</td><td class="pass">Gerbers + BOM + CPL included</td></tr>
             </tbody>
           </table>
         </div>
         <div class="proj-side">
-          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">Ngspice</span><span class="sb-chip">TPS54340</span><span class="sb-chip">Si7308DN</span><span class="sb-chip">4-Layer</span></div></div>
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 6/7</span><span class="sb-chip">TPS5430</span><span class="sb-chip">AO3401A</span><span class="sb-chip">JLCPCB</span></div></div>
           <div><div class="sb-label">Repository</div><div class="sb-files">
-            <span class="sb-file">kicad / schematic</span><span class="sb-file">kicad / 4L-pcb-layout</span><span class="sb-file">sim / ngspice-ac-analysis</span><span class="sb-file">sim / transient-load-step</span><span class="sb-file">sim / dcm-stability</span><span class="sb-file">fab / gerbers-drill</span><span class="sb-file">fab / bom-assembly</span><span class="sb-file">docs / thermal-analysis</span><span class="sb-file">docs / compensator-design</span>
+            <span class="sb-file">TPS5430.kicad_sch</span>
+            <span class="sb-file">TPS5430.kicad_pcb</span>
+            <span class="sb-file">jlcpcb / gerbers + CPL</span>
+            <span class="sb-file">jlcpcb / bom.csv</span>
+            <span class="sb-file">lib / custom-footprints</span>
+            <span class="sb-file">docs / design-notes</span>
+            <span class="sb-file">print / schematic-pdf</span>
           </div></div>
           <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
             <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -435,125 +427,242 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
       </div>
     </div>
 
-    <!-- P2 -->
+    <!-- P2: ADS131M04 Library -->
     <div class="proj-panel" id="p1">
       <div class="proj-card">
         <div class="proj-main">
-          <div class="proj-idx">Project 02 — Precision Analogue</div>
-          <div class="proj-title">4-Channel 24-bit ADC Front-End Board</div>
-          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag g">Ngspice</span><span class="ptag">6-Layer PCB</span><span class="ptag">ADS131M04</span></div>
-          <p class="proj-obj">Precision front-end conditioning four ±10 V industrial channels to 0–3.3 V differential for ADS131M04 24-bit ADC. Target: THD+N &lt;−100 dBc at 1 kHz, CMRR &gt;80 dB to 10 kHz.</p>
+          <div class="proj-idx">Project 02 — Precision Analogue / Firmware</div>
+          <div class="proj-title">ADS131M04 24-bit ADC Driver for RP2040</div>
+          <div class="proj-tags">
+            <span class="ptag g">C++</span><span class="ptag g">RP2040 SDK</span><span class="ptag">TI ADS131M04</span><span class="ptag">Raspberry Pi Pico</span><span class="ptag">24-bit / 4-ch</span>
+          </div>
+          <p class="proj-obj">Comprehensive, production-ready C++ driver for the TI ADS131M04 24-bit simultaneous-sampling delta-sigma ADC, optimised for the Raspberry Pi Pico platform with full datasheet feature coverage, interrupt support, and real-world noise mitigation.</p>
           <div class="two-col">
-            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>Channel isolation only −62 dB at 10 kHz on 4-layer prototype — shared return currents through common ground pour</li><li>OPA2134 Sallen-Key filter showed <strong>1.8 dB gain peaking</strong> at 40 kHz — rising output impedance into capacitive load</li><li>Resistor divider RC = 2.4 µs caused −4 LSB systematic offset at 512 ksps, varying with prior sample amplitude</li></ul></div>
-            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li><strong>6-layer stackup</strong> with dedicated analogue ground plane; independent trace returns per INA826 to star-ground under ADC</li><li>Substituted <strong>OPA1612</strong> — Ngspice macromodel confirmed flat response; bench FFT verified −103.4 dBc</li><li>Reduced divider to 2.2 kΩ (RC = 530 ns); 1 µF VREF bypass — systematic offset fully eliminated</li></ul></div>
+            <div>
+              <div class="col-title">Key Capabilities</div>
+              <ul class="col-list">
+                <li><strong>Full simultaneous 4-channel sampling</strong> at up to 32 kSPS with hardware-accurate timing — no channel-to-channel skew</li>
+                <li>Interrupt-driven <strong>DRDY</strong> support — eliminates polling overhead, enables deterministic acquisition timing on RP2040</li>
+                <li>Complete register API: PGA, OSR, power modes, calibration offsets, gain trim — full datasheet coverage</li>
+                <li>Fast two's complement conversion and <code>convert()</code> / <code>revconvert()</code> helpers for clean voltage-domain output</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">Engineering Considerations</div>
+              <ul class="col-list">
+                <li>Pico-specific SMPS noise mitigation guidance: documented bypass capacitor placement to counter the Pico's on-board switcher interference on sensitive analogue inputs</li>
+                <li>Reset functions and <strong>explicit command issuance</strong> implement the ADS131M04 startup sequence exactly as required by Table 14 of the datasheet — prevents silent misconfiguration</li>
+                <li>Pinout tables and SPI timing cross-referenced directly to datasheet — drop-in for custom hardware builds</li>
+                <li>Example test panel included for immediate validation and signal quality verification</li>
+              </ul>
+            </div>
           </div>
           <table class="rtable">
-            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <thead><tr><th>Feature</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>THD+N @ 1 kHz, −1 dBFS</td><td>&lt;−100 dBc</td><td class="pass">−103.4 dBc</td></tr>
-              <tr><td>CMRR @ 10 kHz</td><td>&gt;80 dB</td><td class="pass">86 dB</td></tr>
-              <tr><td>Channel-to-channel isolation @ 10 kHz</td><td>&gt;80 dB</td><td class="pass">86 dB</td></tr>
-              <tr><td>Noise floor (RTI, 1 Hz–10 kHz)</td><td>&lt;200 nV RMS</td><td class="pass">148 nV RMS</td></tr>
-              <tr><td>Input offset drift</td><td>&lt;5 µV/°C</td><td class="pass">3.8 µV/°C</td></tr>
+              <tr><td>Simultaneous 4-channel sampling</td><td class="pass">Implemented</td></tr>
+              <tr><td>Interrupt-driven DRDY support</td><td class="pass">Implemented</td></tr>
+              <tr><td>PGA / OSR / power mode control</td><td class="pass">Full register API</td></tr>
+              <tr><td>Offset &amp; gain calibration</td><td class="pass">Implemented</td></tr>
+              <tr><td>Voltage conversion helpers</td><td class="pass">convert() / revconvert()</td></tr>
+              <tr><td>RP2040 SMPS noise guidance</td><td class="pass">Documented in README</td></tr>
             </tbody>
           </table>
         </div>
         <div class="proj-side">
-          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">Ngspice</span><span class="sb-chip">INA826</span><span class="sb-chip">OPA1612</span><span class="sb-chip">ADS131M04</span><span class="sb-chip">6-Layer</span></div></div>
-          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">kicad / 6L-pcb-layout</span><span class="sb-file">sim / ngspice-noise</span><span class="sb-file">sim / ac-bode-filter</span><span class="sb-file">sim / cmrr-simulation</span><span class="sb-file">cal / offset-gain-trim</span><span class="sb-file">docs / ground-architecture</span><span class="sb-file">docs / cmrr-test-method</span></div></div>
-          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">C++</span><span class="sb-chip">RP2040 SDK</span><span class="sb-chip">ADS131M04</span><span class="sb-chip">SPI / DRDY</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files">
+            <span class="sb-file">ADS131M04.h</span>
+            <span class="sb-file">ADS131M04.cpp</span>
+            <span class="sb-file">examples / test-panel</span>
+            <span class="sb-file">library.json</span>
+            <span class="sb-file">README (pinout + function ref)</span>
+          </div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- P3 -->
+    <!-- P3: OOK Remote -->
     <div class="proj-panel" id="p2">
       <div class="proj-card">
         <div class="proj-main">
-          <div class="proj-idx">Project 03 — RF Design</div>
-          <div class="proj-title">433 MHz ASK/OOK RF Front-End</div>
-          <div class="proj-tags"><span class="ptag g">Qucs-S</span><span class="ptag g">LibrePCB</span><span class="ptag">2-Layer CPWG</span><span class="ptag">433.92 MHz ISM</span></div>
-          <p class="proj-obj">PA output matching network and receiver bandpass filter for a 433.92 MHz OOK transceiver. Target: PA output &gt;+10 dBm into 50 Ω, &lt;−40 dBc second harmonic, RX filter insertion loss &lt;1.5 dB.</p>
+          <div class="proj-idx">Project 03 — RF Systems</div>
+          <div class="proj-title">433 MHz OOK/ASK Remote Capture &amp; Replay System</div>
+          <div class="proj-tags">
+            <span class="ptag g">RP2040 (XIAO)</span><span class="ptag g">C++ / Python / CMake</span><span class="ptag">FS1000A 433 MHz</span><span class="ptag">HackRF + URH</span><span class="ptag">47 commits</span>
+          </div>
+          <p class="proj-obj">End-to-end system for capturing, analysing, and replaying 433 MHz OOK/ASK radio signals from commercial remote controls — combining hardware signal capture via HackRF, software demodulation via Universal Radio Hacker, and RP2040-driven faithful replay with enclosure.</p>
           <div class="two-col">
-            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>Multilayer chip inductors — Q ≈ 18 at 433 MHz; harmonic suppression degraded from −45 dBc (ideal) to −31 dBc with realistic Q</li><li>Varactor AFC pulled PA output ±220 kHz during OOK modulation, causing demodulation failures at range</li><li>Post-fabrication TDR: CPWG measured <strong>44 Ω</strong> — board house Dk = 4.1, not the assumed 4.5</li></ul></div>
-            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Switched to <strong>Coilcraft 0402CS air-core</strong> (Q ≈ 48); Qucs-S model updated — harmonic suppression: −42 dBc</li><li>Emitter-follower buffer (2N3904, Class A, Zout ≈ 12 Ω) between PA and filter — pulling reduced to &lt;±8 kHz</li><li>Recalculated CPWG with Dk = 4.08; trace width 1.6 → 1.76 mm — TDR: 50.2 Ω</li></ul></div>
+            <div>
+              <div class="col-title">Engineering Process</div>
+              <ul class="col-list">
+                <li>Captured raw RF waveforms from WEN 3410/3417 air filter remotes using <strong>HackRF One</strong> at 433.92 MHz — stored as IQ files for repeatable analysis</li>
+                <li>Demodulated captures in <strong>Universal Radio Hacker (URH)</strong>: symbol timing extraction, OOK vs. ASK discrimination, protocol bit-stream recovery</li>
+                <li>Extracted <code>.ook</code> files for on/off/timer signals — parameterised signal playback with tunable timing and repeat counts</li>
+                <li>Full antenna theory and wiring documentation — quarter-wave antenna length calculation for 433 MHz included</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">Hardware &amp; Software</div>
+              <ul class="col-list">
+                <li>Seeed XIAO RP2040 + <strong>FS1000A transmitter module</strong> — compact, low-BOM implementation targeting &lt;5 cm² footprint</li>
+                <li>CMake build system with C++ transmit engine and Python signal analysis utilities — cross-platform workflow</li>
+                <li>Custom <strong>enclosure model</strong> for the XIAO + FS1000A assembly — 3D printable, documented in repo</li>
+                <li>Waveform captures, annotated screenshots, and photo documentation of full signal chain included</li>
+              </ul>
+            </div>
           </div>
           <table class="rtable">
-            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
             <tbody>
-              <tr><td>PA output power into 50 Ω</td><td>&gt;+10 dBm</td><td class="pass">+11.2 dBm</td></tr>
-              <tr><td>2nd harmonic suppression</td><td>&lt;−40 dBc</td><td class="pass">−42.5 dBc</td></tr>
-              <tr><td>PA efficiency (Class C)</td><td>&gt;38%</td><td class="pass">41%</td></tr>
-              <tr><td>RX filter insertion loss</td><td>&lt;1.5 dB</td><td class="pass">1.1 dB</td></tr>
-              <tr><td>Link range (open field)</td><td>&gt;50 m</td><td class="pass">68 m</td></tr>
+              <tr><td>Target frequency</td><td class="pass">433.92 MHz ISM band</td></tr>
+              <tr><td>Modulation</td><td class="pass">OOK / ASK</td></tr>
+              <tr><td>Capture tool</td><td class="pass">HackRF One + URH</td></tr>
+              <tr><td>Transmitter</td><td class="pass">FS1000A module, XIAO RP2040 driven</td></tr>
+              <tr><td>Reverse-engineered devices</td><td class="pass">WEN 3410 / 3417 air filter remotes</td></tr>
+              <tr><td>Signal files</td><td class="pass">.ook on/off/timer captured &amp; stored</td></tr>
             </tbody>
           </table>
         </div>
         <div class="proj-side">
-          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">Qucs-S</span><span class="sb-chip">LibrePCB</span><span class="sb-chip">MMBR941M</span><span class="sb-chip">BB837</span><span class="sb-chip">CPWG 50Ω</span></div></div>
-          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">librepce / schematic</span><span class="sb-file">qucs-s / s-parameter-sim</span><span class="sb-file">qucs-s / bpf-synthesis</span><span class="sb-file">qucs-s / lpf-harmonic-sim</span><span class="sb-file">docs / cpwg-impedance-calc</span><span class="sb-file">docs / tdr-results</span></div></div>
-          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">RP2040</span><span class="sb-chip">C++ / CMake</span><span class="sb-chip">Python</span><span class="sb-chip">HackRF</span><span class="sb-chip">URH</span><span class="sb-chip">FS1000A</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files">
+            <span class="sb-file">src / transmit engine (C++)</span>
+            <span class="sb-file">tools / signal analysis (Python)</span>
+            <span class="sb-file">signals / .ook capture files</span>
+            <span class="sb-file">waveforms / annotated captures</span>
+            <span class="sb-file">enclosure / 3D model</span>
+            <span class="sb-file">pics / hardware photos</span>
+            <span class="sb-file">doc / OOK theory + wiring</span>
+          </div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- P4 -->
+    <!-- P4: LoRa Node -->
     <div class="proj-panel" id="p3">
       <div class="proj-card">
         <div class="proj-main">
-          <div class="proj-idx">Project 04 — Embedded Systems</div>
-          <div class="proj-title">STM32 Battery-Powered LoRa Sensor Node</div>
-          <div class="proj-tags"><span class="ptag g">KiCAD 7</span><span class="ptag">4-Layer PCB</span><span class="ptag">STM32L031K6</span><span class="ptag">Ultra-Low Power</span></div>
-          <p class="proj-obj">Low-power wireless sensor node: STM32L031K6 + RFM95W LoRa + BME280 + LiPo charge/fuel-gauge. Target: &lt;25 µA average sleep current at 1 measurement/minute, PCB &lt;35 cm².</p>
+          <div class="proj-idx">Project 04 — Embedded Hardware / IoT</div>
+          <div class="proj-title">AVR128DB28 / STM32 LoRa IoT Sensor Nodes</div>
+          <div class="proj-tags">
+            <span class="ptag g">KiCAD</span><span class="ptag g">RadioLib / LMIC</span><span class="ptag">RFM95W LoRa</span><span class="ptag">AVR128DB28</span><span class="ptag">STM32</span><span class="ptag">152 commits</span>
+          </div>
+          <p class="proj-obj">Multi-variant, open-hardware LoRa sensor node platform supporting both AVR128DB28 and STM32 MCUs with RFM95W LoRa radio — designed for long-range, battery-powered IoT deployments with modular optional components and full KiCAD files for immediate fabrication.</p>
           <div class="two-col">
-            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>RFM95W SPI clock (8 MHz) coupled through power plane into STM32 ADC reference — <strong>±3 LSB noise</strong> on 12-bit VBAT</li><li>Sleep current 68 µA vs. 25 µA target — HAL left GPIO pull-ups active; radio SPI CS unenforced in STOP mode</li><li>MCP73831 began charging immediately on USB insertion with no low-temperature LiPo derating</li></ul></div>
-            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Radio load-switched off before ADC sampling; reads in 200 µs quiet window — noise floor: <strong>±0.5 LSB</strong></li><li>STOP entry rewritten: all unused GPIO → analogue-mode; radio forced to SPI SLEEP — sleep current: 18.2 µA</li><li>NTC thermistor on MCP73831 THERM pin — charge inhibited below 5°C and above 44°C</li></ul></div>
+            <div>
+              <div class="col-title">Hardware Features</div>
+              <ul class="col-list">
+                <li>Multiple board variants: <strong>AVR-LORA-805</strong> and <strong>STM-LORA</strong> — full KiCAD schematics, PCBs, and PDFs for each</li>
+                <li>Modular optional components: status LED, oscillator crystal, LDO voltage regulator, battery voltage measurement, solar charging input — populate only what the application needs</li>
+                <li>RFM95W LoRa module on dedicated RF section with ground pour and bypass placement per Semtech AN1200.22</li>
+                <li>Ready-to-order links via <strong>Aisler</strong> — no fab file translation required</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">Firmware &amp; Software</div>
+              <ul class="col-list">
+                <li>Firmware examples for both <strong>LMIC</strong> (LoRaWAN stack) and <strong>RadioLib</strong> — covers ABP and OTAA join modes for TTN/LoRaWAN networks</li>
+                <li>Custom KiCAD component libraries included for all non-standard parts — no missing footprint issues during PCB assembly</li>
+                <li>Designed with ultra-low-power operation in mind: optional crystal, LDO bypass paths, and power rail sequencing support deep sleep duty cycles</li>
+                <li>Referenced on <strong>TTN community forum</strong> as a working open-hardware LoRaWAN node design</li>
+              </ul>
+            </div>
           </div>
           <table class="rtable">
-            <thead><tr><th>Parameter</th><th>Target</th><th>Achieved</th></tr></thead>
+            <thead><tr><th>Parameter</th><th>Specification</th></tr></thead>
             <tbody>
-              <tr><td>Average sleep current</td><td>&lt;25 µA</td><td class="pass">18.2 µA</td></tr>
-              <tr><td>Estimated battery life (1100 mAh)</td><td>&gt;800 h</td><td class="pass">~1,010 h</td></tr>
-              <tr><td>ADC noise on VBAT</td><td>&lt;2 LSB</td><td class="pass">0.6 LSB</td></tr>
-              <tr><td>PCB area</td><td>&lt;35 cm²</td><td class="pass">16.6 cm²</td></tr>
-              <tr><td>Over-temperature charge cutoff</td><td>40–45°C</td><td class="pass">44°C</td></tr>
+              <tr><td>MCU variants</td><td class="pass">AVR128DB28 + STM32</td></tr>
+              <tr><td>LoRa radio</td><td class="pass">RFM95W (Semtech SX1276)</td></tr>
+              <tr><td>LoRaWAN stacks</td><td class="pass">LMIC + RadioLib</td></tr>
+              <tr><td>Power options</td><td class="pass">LDO regulator, solar input, battery measurement</td></tr>
+              <tr><td>Fabrication</td><td class="pass">Aisler ready-to-order links</td></tr>
+              <tr><td>KiCAD files</td><td class="pass">Full schematic, PCB, PDF, custom libs</td></tr>
             </tbody>
           </table>
         </div>
         <div class="proj-side">
-          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD 7</span><span class="sb-chip">STM32L031</span><span class="sb-chip">RFM95W</span><span class="sb-chip">TPS62740</span><span class="sb-chip">4-Layer</span></div></div>
-          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">kicad / 4L-pcb-layout</span><span class="sb-file">firmware / low-power-hal</span><span class="sb-file">firmware / lorawan-stack</span><span class="sb-file">firmware / stop-entry-routine</span><span class="sb-file">docs / power-budget</span><span class="sb-file">docs / ntc-curve-calc</span></div></div>
-          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">KiCAD</span><span class="sb-chip">AVR128DB28</span><span class="sb-chip">STM32</span><span class="sb-chip">RFM95W</span><span class="sb-chip">RadioLib</span><span class="sb-chip">LMIC</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files">
+            <span class="sb-file">AVR-LORA-805 / kicad</span>
+            <span class="sb-file">STM-LORA / kicad</span>
+            <span class="sb-file">firmware / RadioLib examples</span>
+            <span class="sb-file">firmware / LMIC examples</span>
+            <span class="sb-file">lib / custom kicad libraries</span>
+            <span class="sb-file">docs / schematic PDFs</span>
+          </div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- P5 -->
+    <!-- P5: filtergen -->
     <div class="proj-panel" id="p4">
       <div class="proj-card">
         <div class="proj-main">
-          <div class="proj-idx">Project 05 — Simulation &amp; Analysis</div>
-          <div class="proj-title">MFB Bandpass Filter — Monte Carlo Tolerance Study</div>
-          <div class="proj-tags"><span class="ptag g">Ngspice</span><span class="ptag g">KiCAD</span><span class="ptag">1000-Run Monte Carlo</span><span class="ptag">fc = 1 kHz · Q = 10</span></div>
-          <p class="proj-obj">2nd-order MFB bandpass filter: fc = 1 kHz ±5 Hz, Q = 10, 0 dB passband gain. Quantify component tolerances via 1000-run Monte Carlo; select component grade mix to meet ±50 Hz fc production spread.</p>
+          <div class="proj-idx">Project 05 — Python Tooling / EDA Automation</div>
+          <div class="proj-title">filtergen — Active Filter Design &amp; KiCAD Schematic Generator</div>
+          <div class="proj-tags">
+            <span class="ptag g">Python</span><span class="ptag g">KiCAD Export</span><span class="ptag">Active Filters</span><span class="ptag">Passive Filters</span><span class="ptag">Cascade Synthesis</span>
+          </div>
+          <p class="proj-obj">Python tool that automates active and passive filter cascade design — computing component values from specification inputs and directly outputting production-ready KiCAD schematics, eliminating manual schematic entry for iterative filter development and Monte Carlo tolerance studies.</p>
           <div class="two-col">
-            <div><div class="col-title">Engineering Challenges</div><ul class="col-list"><li>5% resistors on R3 (∂Q/∂R3 = 1.8): Monte Carlo Q spanned 7.2–13.6 — ±36% of nominal vs. ±10% requirement</li><li>X7R capacitors caused <strong>+18 Hz fc drift</strong> over 20–70°C — up to −4% capacitance shift at 70°C</li><li>Realistic OPA2134 SPICE model showed +0.3 dB gain error and +4 Hz fc shift vs. ideal — GBWP interaction not previously documented</li></ul></div>
-            <div><div class="col-title">Solutions Implemented</div><ul class="col-list"><li>Monte Carlo-guided selective upgrade: <strong>R3 → 0.1%</strong> (Vishay TNPW0402), R1/R2 → 1% only — Q: 9.4–10.7; fc spread ±24 Hz (3σ)</li><li>Replaced X7R with <strong>C0G / NP0</strong> (±30 ppm/°C) — drift reduced from +18 Hz to +2.1 Hz over 50°C span</li><li>Parametric GBWP sweep: any substitute with GBWP &gt;3 MHz introduces &lt;1 Hz shift — constraint added to BOM</li></ul></div>
+            <div>
+              <div class="col-title">Capabilities</div>
+              <ul class="col-list">
+                <li><strong>Filter cascade synthesis</strong> from specification: order, topology (Sallen-Key, MFB, passive LC), frequency, Q, and gain inputs</li>
+                <li>Automated <strong>component value calculation</strong> with E-series rounding and tolerance-aware output — outputs both ideal and nearest standard values</li>
+                <li>Direct <strong>KiCAD schematic export</strong> — generates <code>.kicad_sch</code> files with correct net naming, component placement, and reference designators</li>
+                <li>Supports cascaded multi-stage designs — Butterworth, Chebyshev, Bessel approximations</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">Engineering Use Cases</div>
+              <ul class="col-list">
+                <li>Rapid iteration on filter specifications — change fc or Q and regenerate the full schematic in seconds, no manual re-entry</li>
+                <li>Monte Carlo tolerance studies: run multiple component value sets through the generator to evaluate production spread across E-series rounding</li>
+                <li>Pairs directly with Ngspice: generated netlists can be extracted from KiCAD schematics for immediate simulation verification</li>
+                <li>Reduces schematic entry errors on multi-stage filters — especially valuable for 4th and 6th order designs with many repeated cells</li>
+              </ul>
+            </div>
           </div>
           <table class="rtable">
-            <thead><tr><th>Parameter</th><th>Requirement</th><th>Monte Carlo (3σ)</th><th>Bench (5 units)</th></tr></thead>
+            <thead><tr><th>Feature</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>Centre frequency accuracy</td><td>1000 ±50 Hz</td><td class="pass">1000 ±24 Hz</td><td class="pass">1000 ±19 Hz</td></tr>
-              <tr><td>Q production spread</td><td>10 ±10%</td><td class="pass">9.4 – 10.7</td><td class="pass">9.7 – 10.4</td></tr>
-              <tr><td>fc temperature drift (20–70°C)</td><td>&lt;10 Hz</td><td>—</td><td class="pass">+2.1 Hz</td></tr>
-              <tr><td>Passband gain</td><td>0 ±0.5 dB</td><td class="pass">−0.3 dB nom.</td><td class="pass">−0.28 dB</td></tr>
+              <tr><td>Active filter topologies (Sallen-Key, MFB)</td><td class="pass">Implemented</td></tr>
+              <tr><td>Passive filter synthesis (LC)</td><td class="pass">Implemented</td></tr>
+              <tr><td>KiCAD .kicad_sch export</td><td class="pass">Implemented</td></tr>
+              <tr><td>E-series component rounding</td><td class="pass">Implemented</td></tr>
+              <tr><td>Multi-stage cascade support</td><td class="pass">Implemented</td></tr>
+              <tr><td>Butterworth / Chebyshev / Bessel</td><td class="pass">Implemented</td></tr>
             </tbody>
           </table>
         </div>
         <div class="proj-side">
-          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">Ngspice</span><span class="sb-chip">KiCAD</span><span class="sb-chip">OPA2134</span><span class="sb-chip">C0G/NP0</span><span class="sb-chip">1000 runs</span></div></div>
-          <div><div class="sb-label">Repository</div><div class="sb-files"><span class="sb-file">sim / montecarlo-1000-runs</span><span class="sb-file">sim / sensitivity-sweep</span><span class="sb-file">sim / nominal-ac-bode</span><span class="sb-file">kicad / validation-pcb</span><span class="sb-file">analysis / histogram-plots.py</span><span class="sb-file">docs / component-selection</span></div></div>
-          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          <div><div class="sb-label">Tools &amp; Stack</div><div class="sb-chips"><span class="sb-chip">Python</span><span class="sb-chip">KiCAD API</span><span class="sb-chip">Sallen-Key</span><span class="sb-chip">MFB</span><span class="sb-chip">LC Filters</span></div></div>
+          <div><div class="sb-label">Repository</div><div class="sb-files">
+            <span class="sb-file">filtergen.py (main tool)</span>
+            <span class="sb-file">topologies / sallen_key.py</span>
+            <span class="sb-file">topologies / mfb.py</span>
+            <span class="sb-file">export / kicad_schematic.py</span>
+            <span class="sb-file">examples / butterworth_4th</span>
+            <span class="sb-file">README (usage + examples)</span>
+          </div></div>
+          <a class="gh-btn" href="https://github.com/Autumn025-max" target="_blank" rel="noopener" style="margin-top:auto">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
         </div>
       </div>
     </div>
@@ -578,9 +687,21 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
         </div>
       </div>
       <div class="og-body">
-        <div class="og-col"><div class="og-col-title">Phase 1 — Complete</div><ul class="og-list"><li>Python <code>pcbnew</code> plugin generating automated SI audit reports: split-plane crossings, missing HF decoupling, unstitched ground regions, differential pair length mismatches</li><li>Dataset of <strong>42 annotated KiCAD PCBs</strong> with 6-criterion SI rubric from open repositories</li><li>Rule-based audit: <strong>94% recall</strong> on critical SI violations, 76% precision on 8 known-good production boards</li></ul></div>
-        <div class="og-col"><div class="og-col-title">Phase 2 — In Progress</div><ul class="og-list"><li>GNN (PyTorch Geometric) classifying routing regions as SI-compliant / non-compliant — <strong>81% validation accuracy</strong> at 30 epochs on held-out test set</li><li>GNN inference rendered as a live heatmap overlay on a custom KiCAD PCB layer — highlights risk before routing is committed</li><li>Bottleneck: dataset size — procedural synthetic PCB generation via <code>pcbnew</code> scripting under development to scale training data</li></ul></div>
-        <div class="og-col"><div class="og-col-title">Phase 3 — Planned</div><ul class="og-list"><li>Interactive suggestion mode: violation → 1–3 corrective layout proposals (via stitching, pour extension, repositioning) as DRC-style markers in KiCAD</li><li>Natural-language rationale layer — e.g. <em>"Return current will detour 14 mm — estimated noise increase ~8 mV at 10 MHz"</em></li><li>Open-source release via <strong>KiCAD PCM</strong> with full dataset &amp; model weights at <a href="https://github.com/Autumn025-max" target="_blank" style="color:var(--gold);text-decoration:none">github.com/Autumn025-max</a></li></ul></div>
+        <div class="og-col"><div class="og-col-title">Phase 1 — Complete</div><ul class="og-list">
+          <li>Python <code>pcbnew</code> plugin generating automated SI audit reports: split-plane crossings, missing HF decoupling, unstitched ground regions, differential pair length mismatches</li>
+          <li>Dataset of <strong>42 annotated KiCAD PCBs</strong> with 6-criterion SI rubric — directly sourced from open hardware repositories</li>
+          <li>Rule-based audit: <strong>94% recall</strong> on critical SI violations, 76% precision on 8 known-good production boards</li>
+        </ul></div>
+        <div class="og-col"><div class="og-col-title">Phase 2 — In Progress</div><ul class="og-list">
+          <li>GNN (PyTorch Geometric) classifying routing regions as SI-compliant / non-compliant — <strong>81% validation accuracy</strong> at 30 epochs on held-out test set</li>
+          <li>GNN inference rendered as a live heatmap overlay on a custom KiCAD PCB layer — flags risk before routing is committed</li>
+          <li>Bottleneck: dataset size — procedural synthetic PCB generation via <code>pcbnew</code> scripting under development to scale training data</li>
+        </ul></div>
+        <div class="og-col"><div class="og-col-title">Phase 3 — Planned</div><ul class="og-list">
+          <li>Interactive suggestion mode: violation → 1–3 corrective layout proposals (via stitching, pour extension, repositioning) as DRC-style markers in KiCAD</li>
+          <li>Natural-language rationale layer — e.g. <em>"Return current will detour 14 mm — estimated noise increase ~8 mV at 10 MHz"</em></li>
+          <li>Open-source release via <strong>KiCAD PCM</strong> with full dataset &amp; model weights at <a href="https://github.com/Autumn025-max" target="_blank" style="color:var(--gold);text-decoration:none">github.com/Autumn025-max</a></li>
+        </ul></div>
       </div>
     </div>
   </div>
@@ -609,26 +730,10 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
         </div>
       </div>
       <div class="contact-right reveal d2">
-        <div class="offer-item">
-          <div class="offer-tag">Role Type</div>
-          <div class="offer-title">Senior / Principal EDA Engineer</div>
-          <div class="offer-body">PCB design lead, power electronics specialist, analogue design engineer, or simulation/SI engineer roles</div>
-        </div>
-        <div class="offer-item">
-          <div class="offer-tag">Engagement</div>
-          <div class="offer-title">Full-time · Contract · Consulting</div>
-          <div class="offer-body">Available for long-term employment, project-based contract work, or targeted consulting on specific hardware challenges</div>
-        </div>
-        <div class="offer-item">
-          <div class="offer-tag">Domain Strength</div>
-          <div class="offer-title">Power Electronics &amp; Precision Analogue</div>
-          <div class="offer-body">DC-DC converter design, ultra-low-noise measurement systems, RF front-ends, ultra-low-power embedded hardware</div>
-        </div>
-        <div class="offer-item">
-          <div class="offer-tag">Research Interest</div>
-          <div class="offer-title">AI-Driven EDA Tooling</div>
-          <div class="offer-body">Open to roles at organisations investing in next-generation PCB design automation, machine learning for hardware, or intelligent CAD tools</div>
-        </div>
+        <div class="offer-item"><div class="offer-tag">Role Type</div><div class="offer-title">Senior / Principal EDA Engineer</div><div class="offer-body">PCB design lead, power electronics specialist, analogue design engineer, or SI/simulation engineer roles</div></div>
+        <div class="offer-item"><div class="offer-tag">Engagement</div><div class="offer-title">Full-time · Contract · Consulting</div><div class="offer-body">Available for long-term employment, project-based contract work, or targeted consulting on specific hardware challenges</div></div>
+        <div class="offer-item"><div class="offer-tag">Domain Strength</div><div class="offer-title">Power Electronics &amp; Embedded RF</div><div class="offer-body">DC-DC converter design, IoT sensor hardware, 433 MHz RF systems, ultra-low-power embedded design with LoRa</div></div>
+        <div class="offer-item"><div class="offer-tag">Research Interest</div><div class="offer-title">AI-Driven EDA Tooling</div><div class="offer-body">Open to roles investing in next-generation PCB design automation, ML for hardware, or intelligent CAD tools</div></div>
       </div>
     </div>
   </div>
@@ -645,13 +750,12 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding:44px 56px
       <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       github.com/Autumn025-max
     </a>
-    <span class="f-tools">KiCAD · Ngspice · Qucs-S · LibrePCB · STM32CubeIDE</span>
-    <span class="f-copy">© 2025 Autumn Max — All projects represent original design and simulation work</span>
+    <span class="f-tools">KiCAD · C++ · Python · RadioLib · RP2040 SDK · PyTorch</span>
+    <span class="f-copy">© 2025 Autumn Max — All projects represent original design and engineering work</span>
   </div>
 </footer>
 
 <script>
-/* cursor */
 const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
 let rx=0,ry=0,mx=0,my=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
@@ -660,12 +764,8 @@ document.querySelectorAll('a,button').forEach(el=>{
   el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='.75'});
   el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.opacity='.4'});
 });
-
-/* nav scroll */
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
-
-/* hero canvas */
 const cv=document.getElementById('hcv'),cx2=cv.getContext('2d');
 let W,H,pts=[],t=0;
 function init(){
@@ -694,18 +794,12 @@ function draw(){
 (function loop(){draw();requestAnimationFrame(loop)})();
 new ResizeObserver(init).observe(document.querySelector('.hero-r'));
 init();
-
-/* tabs */
 function tab(i){
   document.querySelectorAll('.t-btn').forEach((b,j)=>b.classList.toggle('on',j===i));
   document.querySelectorAll('.proj-panel').forEach((p,j)=>p.classList.toggle('on',j===i));
 }
-
-/* reveal */
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.07});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-/* progress */
 const pobs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.prog-fill').forEach(f=>f.style.width=f.dataset.w+'%')});
 },{threshold:.3});
